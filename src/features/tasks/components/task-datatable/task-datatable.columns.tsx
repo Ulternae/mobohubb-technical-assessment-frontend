@@ -1,5 +1,4 @@
 import type { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
 import {
   Popover,
   PopoverContent,
@@ -9,6 +8,7 @@ import {
 import { cn } from "@/lib/utils";
 import type { Task, TaskPriority } from "../../types/task.types";
 import { TaskActionsCell } from "./task-actions";
+import { TaskPriorityCell } from "./task-priority-cell";
 
 interface GetTaskDatatableColumnsInput {
   createdLabel: string;
@@ -16,7 +16,7 @@ interface GetTaskDatatableColumnsInput {
   formatDate: (value: string) => string;
   noDescriptionLabel: string;
   onDeleted: () => void;
-  onUpdated: () => void;
+  onUpdated: (task: Task) => void;
   priorityLabel: string;
   priorityLabels: Record<TaskPriority, string>;
   statusLabel: string;
@@ -26,12 +26,6 @@ interface GetTaskDatatableColumnsInput {
   };
   titleLabel: string;
 }
-
-const priorityClasses: Record<TaskPriority, string> = {
-  low: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  medium: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  high: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-};
 
 const getTaskDatatableColumns = ({
   createdLabel,
@@ -107,12 +101,11 @@ const getTaskDatatableColumns = ({
     minSize: 120,
     header: priorityLabel,
     cell: ({ row }) => (
-      <Badge
-        variant="outline"
-        className={priorityClasses[row.original.priority]}
-      >
-        {priorityLabels[row.original.priority]}
-      </Badge>
+      <TaskPriorityCell
+        task={row.original}
+        priorityLabels={priorityLabels}
+        onUpdated={onUpdated}
+      />
     ),
   },
   {

@@ -28,7 +28,7 @@ import { TaskManagerSheet } from "../../task-manager-sheet";
 
 interface TaskActionsCellProps {
   onDeleted: () => void;
-  onUpdated: () => void;
+  onUpdated: (task: Task) => void;
   task: Task;
 }
 
@@ -119,7 +119,7 @@ const TaskActionsCell = ({
         task={task}
         open={editOpen}
         onOpenChange={setEditOpen}
-        onUpdated={() => onUpdated()}
+        onUpdated={onUpdated}
         showDelete={false}
       />
 

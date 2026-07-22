@@ -82,6 +82,14 @@ const TaskDatatable = ({ refreshKey = 0 }: TaskDatatableProps) => {
     void loadTasks(page);
   }, [loadTasks, page, tasks.length]);
 
+  const handleUpdated = useCallback((updatedTask: Task) => {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === updatedTask.id ? updatedTask : task,
+      ),
+    );
+  }, []);
+
   const handlePageChange = (nextPage: number) => {
     setIsLoading(true);
     setLoadError(null);
@@ -120,9 +128,9 @@ const TaskDatatable = ({ refreshKey = 0 }: TaskDatatableProps) => {
         },
         formatDate,
         onDeleted: handleDeleted,
-        onUpdated: () => void loadTasks(page),
+        onUpdated: handleUpdated,
       }),
-    [formatDate, handleDeleted, loadTasks, page, priorityLabels, tCommon, tTasks],
+    [formatDate, handleDeleted, handleUpdated, priorityLabels, tCommon, tTasks],
   );
 
   return (
