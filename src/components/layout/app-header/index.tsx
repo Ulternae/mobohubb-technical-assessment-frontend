@@ -62,13 +62,11 @@ const AppHeader = () => {
                         {item.label}
                       </BreadcrumbPage>
                     ) : (
-                      <BreadcrumbLink>
-                        <Link
-                          className="truncate max-w-[100px]"
-                          href={item.href}
-                        >
-                          {item.label}
-                        </Link>
+                      <BreadcrumbLink
+                        className="truncate max-w-[100px]"
+                        render={<Link href={item.href} />}
+                      >
+                        {item.label}
                       </BreadcrumbLink>
                     )}
                   </BreadcrumbItem>
