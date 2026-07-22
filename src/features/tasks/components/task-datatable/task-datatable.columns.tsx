@@ -5,10 +5,10 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
 import type { Task, TaskPriority } from "../../types/task.types";
 import { TaskActionsCell } from "./task-actions";
 import { TaskPriorityCell } from "./task-priority-cell";
+import { TaskStatusCell } from "./task-status-cell";
 
 interface GetTaskDatatableColumnsInput {
   createdLabel: string;
@@ -114,23 +114,11 @@ const getTaskDatatableColumns = ({
     minSize: 130,
     header: statusLabel,
     cell: ({ row }) => (
-      <span
-        className={cn(
-          "inline-flex items-center gap-2 text-sm",
-          row.original.completed
-            ? "text-emerald-600 dark:text-emerald-400"
-            : "text-muted-foreground",
-        )}
-      >
-        <span
-          className={cn(
-            "size-1.5 rounded-full",
-            row.original.completed ? "bg-emerald-500" : "bg-muted-foreground",
-          )}
-          aria-hidden="true"
-        />
-        {statusLabels[row.original.completed ? "completed" : "pending"]}
-      </span>
+      <TaskStatusCell
+        task={row.original}
+        statusLabels={statusLabels}
+        onUpdated={onUpdated}
+      />
     ),
   },
   {
