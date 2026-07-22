@@ -1,0 +1,32 @@
+{
+  "appName": "Mobohubb Tasks",
+  "languageLabel": "Language",
+  "spanish": "Español",
+  "english": "English",
+  "loading": "Loading…",
+  "retry": "Retry",
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "title": "Title",
+    "titlePlaceholder": "What needs to get done?",
+    "description": "Description",
+    "descriptionPlaceholder": "Add context or next steps (optional)",
+    "priority": "Priority",
+    "priorityLow": "Low",
+    "priorityMedium": "Medium",
+    "priorityHigh": "High"
+  },
+  "actions": {
+    "newTask": "New task",
+    "createTask": "Create a task",
+    "create": "Add task",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "markComplete": "Mark as completed",
+    "markPending": "Mark as pending",
+    "deleteTask": "Delete task",
+    "deleteConfirm": "Delete this task?"
+  }
+}

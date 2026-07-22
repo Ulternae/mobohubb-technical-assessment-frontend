@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Espacio de trabajo",
+  "title": "Organiza tu trabajo con claridad.",
+  "subtitle": "Una lista simple para convertir tus prioridades en progreso.",
+  "all": "Todas",
+  "pending": "Pendientes",
+  "completed": "Completadas",
+  "filterLabel": "Filtrar tareas",
+  "empty": "No hay tareas que mostrar.",
+  "emptyHint": "Crea tu primera tarea para empezar.",
+  "taskCount": "{count, plural, =0 {0 tareas} one {# tarea} other {# tareas}}",
+  "created": "Creada el {date}",
+  "createError": "No se pudo crear la tarea.",
+  "updateError": "No se pudo actualizar la tarea.",
+  "deleteError": "No se pudo eliminar la tarea.",
+  "loadError": "No se pudieron cargar las tareas."
+}

@@ -1,0 +1,32 @@
+{
+  "appName": "Mobohubb Tasks",
+  "languageLabel": "Idioma",
+  "spanish": "Español",
+  "english": "English",
+  "loading": "Cargando…",
+  "retry": "Reintentar",
+  "fields": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "title": "Título",
+    "titlePlaceholder": "¿Qué necesitas hacer?",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Añade contexto o próximos pasos (opcional)",
+    "priority": "Prioridad",
+    "priorityLow": "Baja",
+    "priorityMedium": "Media",
+    "priorityHigh": "Alta"
+  },
+  "actions": {
+    "newTask": "Nueva tarea",
+    "createTask": "Crear una tarea",
+    "create": "Añadir tarea",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "markComplete": "Marcar como completada",
+    "markPending": "Marcar como pendiente",
+    "deleteTask": "Eliminar tarea",
+    "deleteConfirm": "¿Eliminar esta tarea?"
+  }
+}

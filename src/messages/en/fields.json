@@ -1,0 +1,12 @@
+{
+  "email": "Email",
+  "password": "Password",
+  "title": "Title",
+  "titlePlaceholder": "What needs to get done?",
+  "description": "Description",
+  "descriptionPlaceholder": "Add context or next steps (optional)",
+  "priority": "Priority",
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High"
+}

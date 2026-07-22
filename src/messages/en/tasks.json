@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Workspace",
+  "title": "Organize your work with clarity.",
+  "subtitle": "A simple list to turn your priorities into progress.",
+  "all": "All",
+  "pending": "Pending",
+  "completed": "Completed",
+  "filterLabel": "Filter tasks",
+  "empty": "No tasks to show.",
+  "emptyHint": "Create your first task to get started.",
+  "taskCount": "{count, plural, =0 {0 tasks} one {# task} other {# tasks}}",
+  "created": "Created on {date}",
+  "createError": "The task could not be created.",
+  "updateError": "The task could not be updated.",
+  "deleteError": "The task could not be deleted.",
+  "loadError": "Tasks could not be loaded."
+}
