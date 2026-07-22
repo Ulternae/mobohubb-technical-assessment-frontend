@@ -26,8 +26,10 @@ const INITIAL_STATE: ResetPasswordState = {
 };
 
 const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
-
-  const [state, action, isPending] = useActionState<ResetPasswordState, FormData>(resetPasswordAction.bind(null, token), INITIAL_STATE);
+  const [state, action, isPending] = useActionState<
+    ResetPasswordState,
+    FormData
+  >(resetPasswordAction.bind(null, token), INITIAL_STATE);
   const tAuth = useTranslations("auth");
   const tCommon = useTranslations("common");
   const router = useRouter();
@@ -93,7 +95,6 @@ const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
         <Button
           variant="outline"
           size="icon"
-          asChild
           aria-label={tAuth("actions.sign_in")}
         >
           <Link href="/login">
@@ -106,7 +107,6 @@ const ResetPasswordForm = ({ token }: ResetPasswordFormProps) => {
       </div>
     </form>
   );
-
 };
 
 export { ResetPasswordForm };

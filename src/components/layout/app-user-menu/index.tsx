@@ -45,7 +45,6 @@ const formatMemberSince = (
 };
 
 const AppUserMenu = () => {
-
   const { data: session, isPending } = authClient.useSession();
 
   const [isSigningOut, setIsSigningOut] = useState(false);
@@ -76,7 +75,7 @@ const AppUserMenu = () => {
 
   if (!user) {
     return (
-      <Button variant="ghost" size="sm" asChild>
+      <Button variant="ghost" size="sm">
         <Link href="/login">
           <CoreArrowRightToBracket aria-hidden="true" />
           <span>{tAccount("sign_in")}</span>
@@ -90,16 +89,25 @@ const AppUserMenu = () => {
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button className="inline-flex h-10 min-w-0 cursor-pointer items-center gap-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" variant="ghost" aria-label={tAccount("open_menu")}>
+      <PopoverTrigger>
+        <Button
+          className="inline-flex h-10 min-w-0 cursor-pointer items-center gap-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          variant="ghost"
+          aria-label={tAccount("open_menu")}
+        >
           <Avatar size="sm" className="size-[26px]">
             <AvatarImage src={user.image ?? undefined} alt="" />
             <AvatarFallback>{initial}</AvatarFallback>
           </Avatar>
-          <span className="hidden max-w-32 overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-semibold md:inline">{user.name}</span>
+          <span className="hidden max-w-32 overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-semibold md:inline">
+            {user.name}
+          </span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-[min(450px,calc(100vw-1rem))] overflow-hidden rounded-xl border-[color-mix(in_srgb,var(--border)_72%,transparent)] bg-card p-0 text-foreground shadow-lg">
+      <PopoverContent
+        align="end"
+        className="w-[min(450px,calc(100vw-1rem))] overflow-hidden rounded-xl border-[color-mix(in_srgb,var(--border)_72%,transparent)] bg-card p-0 text-foreground shadow-lg"
+      >
         <div className="grid grid-cols-1 items-center justify-items-center gap-2 p-4 text-center sm:grid-cols-[90px_minmax(0,1fr)] sm:justify-items-stretch sm:gap-5 sm:px-4 sm:py-7 sm:text-left">
           <Avatar className="size-[86px] sm:size-[90px] [&_[data-slot=avatar-fallback]]:bg-primary [&_[data-slot=avatar-fallback]]:text-[40px] [&_[data-slot=avatar-fallback]]:font-bold [&_[data-slot=avatar-fallback]]:text-primary-foreground sm:[&_[data-slot=avatar-fallback]]:text-[54px]">
             <AvatarImage src={user.image ?? undefined} alt="" />
@@ -107,15 +115,23 @@ const AppUserMenu = () => {
           </Avatar>
 
           <div className="flex w-full max-w-[450px] min-w-0 flex-col items-center pb-0 sm:items-stretch">
-            <h2 className="mb-1 w-full overflow-hidden text-ellipsis whitespace-nowrap text-xl leading-tight font-bold sm:text-2xl">{user.name}</h2>
-            <p className="w-full overflow-hidden text-ellipsis whitespace-nowrap text-[13px] text-muted-foreground sm:text-sm">{user.email}</p>
-            <p className="w-full overflow-hidden text-ellipsis whitespace-nowrap text-[13px] text-muted-foreground sm:text-sm">{tAccount(`locales.${currentLocale}`)}</p>
+            <h2 className="mb-1 w-full overflow-hidden text-ellipsis whitespace-nowrap text-xl leading-tight font-bold sm:text-2xl">
+              {user.name}
+            </h2>
+            <p className="w-full overflow-hidden text-ellipsis whitespace-nowrap text-[13px] text-muted-foreground sm:text-sm">
+              {user.email}
+            </p>
+            <p className="w-full overflow-hidden text-ellipsis whitespace-nowrap text-[13px] text-muted-foreground sm:text-sm">
+              {tAccount(`locales.${currentLocale}`)}
+            </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-4 py-3 sm:gap-4 sm:p-4">
           <div className="flex min-w-0 flex-wrap items-center gap-2 text-[13px] sm:text-sm">
-            <span className="text-muted-foreground">{tAccount("member_since")} :</span>
+            <span className="text-muted-foreground">
+              {tAccount("member_since")} :
+            </span>
             <p className="font-normal">{memberSince}</p>
           </div>
           <Button
@@ -127,7 +143,10 @@ const AppUserMenu = () => {
             className="text-destructive hover:text-destructive"
           >
             {isSigningOut ? (
-              <CoreArrowsRotate aria-hidden="true" className="size-[18px] animate-[spin_700ms_linear_infinite] motion-reduce:animate-none" />
+              <CoreArrowsRotate
+                aria-hidden="true"
+                className="size-[18px] animate-[spin_700ms_linear_infinite] motion-reduce:animate-none"
+              />
             ) : (
               <CoreArrowRightFromBracket aria-hidden="true" />
             )}

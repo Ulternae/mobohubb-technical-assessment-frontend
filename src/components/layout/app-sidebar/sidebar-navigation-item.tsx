@@ -82,7 +82,7 @@ const SidebarNavigationItem = ({
       return (
         <SidebarMenuItem>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+            <DropdownMenuTrigger>
               <SidebarMenuButton
                 type="button"
                 isActive={active}
@@ -126,10 +126,8 @@ const SidebarNavigationItem = ({
                 return (
                   <DropdownMenuItem
                     key={child.href}
-                    asChild
                     className={cn(
-                      childIsActive &&
-                        "bg-accent text-accent-foreground",
+                      childIsActive && "bg-accent text-accent-foreground",
                     )}
                   >
                     <Link
@@ -150,9 +148,9 @@ const SidebarNavigationItem = ({
     }
 
     return (
-      <Collapsible open={open} onOpenChange={setOpen} asChild>
+      <Collapsible open={open} onOpenChange={setOpen}>
         <SidebarMenuItem className="space-y-0.5">
-          <CollapsibleTrigger asChild>
+          <CollapsibleTrigger>
             <SidebarMenuButton
               type="button"
               isActive={active}
@@ -178,7 +176,7 @@ const SidebarNavigationItem = ({
             </SidebarMenuButton>
           </CollapsibleTrigger>
 
-          <CollapsibleContent asChild>
+          <CollapsibleContent>
             <ul className="ml-5 flex min-w-0 flex-col gap-0.5 border-l border-[var(--sidebar-border)] pl-2 group-data-[state=collapsed]/sidebar:hidden">
               {item.children?.map((child) => {
                 const ChildIcon = child.icon;
@@ -232,7 +230,7 @@ const SidebarNavigationItem = ({
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+      <SidebarMenuButton isActive={active} tooltip={item.label}>
         <Link href={item.href} onClick={onNavigate}>
           {content}
         </Link>

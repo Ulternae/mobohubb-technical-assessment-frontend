@@ -23,8 +23,10 @@ const INITIAL_STATE: SignUpState = {
 };
 
 const SignUpForm = () => {
-
-  const [state, action, isPending] = useActionState<SignUpState, FormData>(signUpAction, INITIAL_STATE);
+  const [state, action, isPending] = useActionState<SignUpState, FormData>(
+    signUpAction,
+    INITIAL_STATE,
+  );
   const tAuth = useTranslations("auth");
   const tCommon = useTranslations("common");
   const router = useRouter();
@@ -91,7 +93,6 @@ const SignUpForm = () => {
         <Button
           variant="outline"
           size="icon"
-          asChild
           aria-label={tAuth("actions.sign_in")}
         >
           <Link href="/login">
@@ -104,7 +105,6 @@ const SignUpForm = () => {
       </div>
     </form>
   );
-
 };
 
 export { SignUpForm };

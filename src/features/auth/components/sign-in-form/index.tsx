@@ -22,15 +22,19 @@ const INITIAL_STATE: SignInState = {
 };
 
 const SignInForm = () => {
-
-  const [state, action, isPending] = useActionState<SignInState, FormData>(signInAction, INITIAL_STATE);
+  const [state, action, isPending] = useActionState<SignInState, FormData>(
+    signInAction,
+    INITIAL_STATE,
+  );
 
   const tCommon = useTranslations("common");
   const tAuth = useTranslations("auth");
   const router = useRouter();
 
   const isCompleted = state.status === FORM_STATUS.SUCCESS;
-  const twoFactorRedirect = state.status === FORM_STATUS.SUCCESS && Boolean(state.data?.twoFactorRedirect);
+  const twoFactorRedirect =
+    state.status === FORM_STATUS.SUCCESS &&
+    Boolean(state.data?.twoFactorRedirect);
 
   const fieldErrorCount = Object.keys(state.fieldErrors ?? {}).length;
   const showErrorLabel = fieldErrorCount > 1;
@@ -73,7 +77,6 @@ const SignInForm = () => {
           <Button
             variant="link"
             size="sm"
-            asChild
             className="self-end text-xs text-muted-foreground"
           >
             <Link href="/forgot-password">
@@ -92,7 +95,6 @@ const SignInForm = () => {
         <Button
           variant="outline"
           size="icon"
-          asChild
           aria-label={tAuth("actions.create_account")}
         >
           <Link href="/signup">

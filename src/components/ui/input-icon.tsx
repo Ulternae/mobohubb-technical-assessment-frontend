@@ -85,7 +85,7 @@ const InputIcon = React.forwardRef<HTMLInputElement, InputIconProps>(
           readOnly
         />
 
-        <PopoverTrigger asChild>
+        <PopoverTrigger>
           <button
             type="button"
             disabled={disabled}

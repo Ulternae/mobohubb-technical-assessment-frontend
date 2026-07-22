@@ -35,7 +35,7 @@ const AppPreferences = ({ className }: AppPreferencesProps) => {
           className="transition-transform motion-reduce:transition-none dark:hidden"
         />
       </Button>
-      <Button variant="secondary" size="icon" asChild>
+      <Button variant="secondary" size="icon">
         <Link
           href={pathname}
           locale={nextLocale}
