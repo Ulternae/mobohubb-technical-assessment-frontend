@@ -4,18 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-body {
-  font-family: var(--font-kameron), Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
 @theme inline {
   --font-heading: var(--font-kameron);
   --font-sans: var(--font-kameron);

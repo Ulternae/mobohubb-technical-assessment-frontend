@@ -9,6 +9,7 @@ import { ThemeInitializationScript } from "@/store/theme/theme-initialization-sc
 import { ThemeProvider } from "@/store/theme/theme.provider";
 import "../globals.css";
 import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const kameron = Kameron({
   variable: "--font-kameron",
@@ -49,7 +50,7 @@ export default async function LocaleLayout({
           <NextIntlClientProvider messages={messages}>
             <Toaster />
             <ThemeClassSync />
-            {children}
+            <TooltipProvider>{children}</TooltipProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
