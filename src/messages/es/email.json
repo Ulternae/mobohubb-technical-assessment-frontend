@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "footer": {
+      "tagline": "Capturas verificables. Control total."
+    }
+  },
+  "subjects": {
+    "verify_account": "Verifica tu cuenta",
+    "reset_password": "Restablece tu contraseña",
+    "backup_codes_regenerated": "Se generaron nuevos códigos de respaldo",
+    "password_changed": "Tu contraseña fue cambiada",
+    "two_factor_enabled": "Se activó la autenticación en dos pasos",
+    "two_factor_disabled": "Se desactivó la autenticación en dos pasos"
+  },
+  "verify_account": {
+    "preview": "Confirma tu correo para activar tu cuenta en Shot",
+    "heading": "Verifica tu cuenta",
+    "body": {
+      "welcome": "Hola {name}, gracias por registrarte en Shot. Verifica tu correo electrónico para comenzar.",
+      "button": "Verificar correo",
+      "ignore_title": "¿No te registraste?",
+      "ignore_text": "No te preocupes, puedes ignorar este correo de forma segura.",
+      "link": "Si el botón no funciona, copia y pega el enlace de abajo en tu navegador:"
+    }
+  },
+  "reset_password": {
+    "preview": "Solicitud para restablecer tu contraseña en Shot",
+    "heading": "Restablece tu contraseña",
+    "body": {
+      "request": "Hola {name}, recibimos una solicitud para restablecer la contraseña de tu cuenta. Usa el siguiente enlace para crear una nueva contraseña:",
+      "button": "Restablecer contraseña",
+      "ignore_title": "¿Recibiste este correo por error?",
+      "ignore_text": "No te preocupes, puedes ignorarlo."
+    }
+  },
+  "password_changed": {
+    "preview": "Detectamos un cambio de contraseña en tu cuenta de Shot",
+    "heading": "Contraseña actualizada",
+    "body": {
+      "greeting": "Hola {name},",
+      "message": "tu contraseña fue actualizada correctamente. Si realizaste este cambio, no necesitas hacer nada más.",
+      "button": "Revisar seguridad",
+      "footer": "Si no fuiste tú, restablece tu contraseña de inmediato."
+    }
+  },
+  "security_activity": {
+    "detected": "Actividad detectada:",
+    "location": "Ubicación:",
+    "device": "Dispositivo:"
+  }
+}

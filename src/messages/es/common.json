@@ -1,5 +1,6 @@
 {
   "appName": "Mobohubb Tasks",
+  "brand": "Mobohubb Tasks",
   "languageLabel": "Idioma",
   "spanish": "Español",
   "english": "English",
@@ -13,6 +14,8 @@
     "titlePlaceholder": "¿Qué necesitas hacer?",
     "description": "Descripción",
     "descriptionPlaceholder": "Añade contexto o próximos pasos (opcional)",
+    "new_password": "Nueva contraseña",
+    "confirm_password": "Confirmar contraseña",
     "priority": "Prioridad",
     "priorityLow": "Baja",
     "priorityMedium": "Media",
@@ -22,11 +25,39 @@
     "newTask": "Nueva tarea",
     "createTask": "Crear una tarea",
     "create": "Añadir tarea",
+    "confirm": "Confirmar",
+    "loading": "Cargando…",
+    "redirecting": "Redirigiendo…",
     "saving": "Guardando…",
     "cancel": "Cancelar",
     "markComplete": "Marcar como completada",
     "markPending": "Marcar como pendiente",
     "deleteTask": "Eliminar tarea",
     "deleteConfirm": "¿Eliminar esta tarea?"
+  },
+  "routes": {
+    "dashboard": "Inicio",
+    "tasks": "Tareas",
+    "map": "Mapa",
+    "organizations": "Organizaciones",
+    "photo": "Fotos",
+    "capture": "Capturar",
+    "history": "Historial",
+    "settings": "Configuración",
+    "general": "General",
+    "security": "Seguridad"
+  },
+  "accessibility": {
+    "toggle_theme": "Cambiar tema",
+    "change_language": "Cambiar idioma"
+  },
+  "table": {
+    "filter_results": "Filtrar resultados…",
+    "no_results": "No hay resultados.",
+    "page": "Página {page} de {totalPages}",
+    "first_page": "Primera página",
+    "previous_page": "Página anterior",
+    "next_page": "Página siguiente",
+    "last_page": "Última página"
   }
 }

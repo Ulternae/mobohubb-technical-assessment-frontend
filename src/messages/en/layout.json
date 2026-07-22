@@ -1,0 +1,18 @@
+{
+  "sidebar": {
+    "content": "Content",
+    "active_workspace": "Workspace"
+  },
+  "user_menu": {
+    "loading": "Loading user",
+    "sign_in": "Sign in",
+    "open_menu": "Open user menu",
+    "profile": "Profile",
+    "logout": "Sign out",
+    "member_since": "Member since",
+    "locales": {
+      "es": "Español",
+      "en": "English"
+    }
+  }
+}
