@@ -1,73 +1,105 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { TaskPriority } from "@/generated/prisma/enums";
-import { getPrisma } from "@/lib/db/prisma";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth/session";
-
-const taskUpdate = z.object({
-  title: z.string().trim().min(1).max(160).optional(),
-  description: z.string().trim().max(1000).nullable().optional(),
-  priority: z.enum([TaskPriority.low, TaskPriority.medium, TaskPriority.high]).optional(),
-  completed: z.boolean().optional(),
-}).refine((data) => Object.keys(data).length > 0, { message: "At least one field is required" });
+import {
+  taskIdSchema,
+  taskUpdateSchema,
+} from "@/features/tasks/schemas/task.schema";
+import {
+  taskErrorResponse,
+  taskInternalErrorResponse,
+} from "@/features/tasks/server/task-api.response";
+import { taskService } from "@/features/tasks/server/task.service";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-async function getId(context: RouteContext) {
+const getTaskId = async (context: RouteContext) => {
   const { id } = await context.params;
-  const parsedId = Number(id);
-  return Number.isInteger(parsedId) && parsedId > 0 ? parsedId : null;
-}
+  return taskIdSchema.safeParse(id);
+};
 
 export async function GET(_request: NextRequest, context: RouteContext) {
   if (!(await getServerSession())) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return taskErrorResponse(401, "UNAUTHORIZED", "Authentication required");
   }
 
-  const id = await getId(context);
-  if (!id) return NextResponse.json({ message: "Invalid task id" }, { status: 400 });
-  const task = await getPrisma().task.findUnique({ where: { id } });
-  return task ? NextResponse.json(task) : NextResponse.json({ message: "Task not found" }, { status: 404 });
+  const id = await getTaskId(context);
+
+  if (!id.success) {
+    return taskErrorResponse(400, "INVALID_TASK_ID", "Invalid task id");
+  }
+
+  try {
+    const task = await taskService.get(id.data);
+
+    return task
+      ? NextResponse.json(task)
+      : taskErrorResponse(404, "TASK_NOT_FOUND", "Task not found");
+  } catch (error: unknown) {
+    console.error("Failed to get task", error);
+    return taskInternalErrorResponse();
+  }
 }
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
   if (!(await getServerSession())) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return taskErrorResponse(401, "UNAUTHORIZED", "Authentication required");
   }
 
-  const id = await getId(context);
-  if (!id) return NextResponse.json({ message: "Invalid task id" }, { status: 400 });
+  const id = await getTaskId(context);
+
+  if (!id.success) {
+    return taskErrorResponse(400, "INVALID_TASK_ID", "Invalid task id");
+  }
 
   let body: unknown;
 
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 });
+    return taskErrorResponse(400, "INVALID_JSON", "Invalid JSON body");
   }
 
-  const parsed = taskUpdate.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ message: "Invalid task data", issues: parsed.error.issues }, { status: 400 });
+  const input = taskUpdateSchema.safeParse(body);
+
+  if (!input.success) {
+    return taskErrorResponse(
+      400,
+      "INVALID_TASK",
+      "The task data is invalid",
+      input.error.issues,
+    );
+  }
 
   try {
-    const task = await getPrisma().task.update({ where: { id }, data: parsed.data });
-    return NextResponse.json(task);
-  } catch {
-    return NextResponse.json({ message: "Task not found" }, { status: 404 });
+    const task = await taskService.update(id.data, input.data);
+
+    return task
+      ? NextResponse.json(task)
+      : taskErrorResponse(404, "TASK_NOT_FOUND", "Task not found");
+  } catch (error: unknown) {
+    console.error("Failed to update task", error);
+    return taskInternalErrorResponse();
   }
 }
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   if (!(await getServerSession())) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return taskErrorResponse(401, "UNAUTHORIZED", "Authentication required");
   }
 
-  const id = await getId(context);
-  if (!id) return NextResponse.json({ message: "Invalid task id" }, { status: 400 });
+  const id = await getTaskId(context);
+
+  if (!id.success) {
+    return taskErrorResponse(400, "INVALID_TASK_ID", "Invalid task id");
+  }
+
   try {
-    await getPrisma().task.delete({ where: { id } });
-    return new NextResponse(null, { status: 204 });
-  } catch {
-    return NextResponse.json({ message: "Task not found" }, { status: 404 });
+    return (await taskService.delete(id.data))
+      ? new NextResponse(null, { status: 204 })
+      : taskErrorResponse(404, "TASK_NOT_FOUND", "Task not found");
+  } catch (error: unknown) {
+    console.error("Failed to delete task", error);
+    return taskInternalErrorResponse();
   }
 }

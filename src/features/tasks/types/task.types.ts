@@ -1,6 +1,11 @@
-import type { TaskPriority } from "../schemas/task.schema";
+import type {
+  TaskCreateInput,
+  TaskFilters,
+  TaskPriority,
+  TaskUpdateInput,
+} from "../schemas/task.schema";
 
-export interface Task {
+interface Task {
   id: number;
   title: string;
   description: string | null;
@@ -8,3 +13,18 @@ export interface Task {
   completed: boolean;
   createdAt: string;
 }
+
+interface TaskApiErrorResponse {
+  code: string;
+  message: string;
+  issues?: unknown;
+}
+
+export type {
+  Task,
+  TaskApiErrorResponse,
+  TaskCreateInput,
+  TaskFilters,
+  TaskPriority,
+  TaskUpdateInput,
+};

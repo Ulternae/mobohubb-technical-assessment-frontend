@@ -1,44 +1,45 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { TaskPriority } from "@/generated/prisma/enums";
-import { getPrisma } from "@/lib/db/prisma";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth/session";
-
-const taskInputSchema = z.object({
-  title: z.string().trim().min(1).max(160),
-  description: z.string().trim().max(1000).optional().nullable(),
-  priority: z.enum([TaskPriority.low, TaskPriority.medium, TaskPriority.high]),
-});
+import {
+  taskCreateSchema,
+  taskFilterQuerySchema,
+} from "@/features/tasks/schemas/task.schema";
+import {
+  taskErrorResponse,
+  taskInternalErrorResponse,
+} from "@/features/tasks/server/task-api.response";
+import { taskService } from "@/features/tasks/server/task.service";
 
 export async function GET(request: NextRequest) {
   if (!(await getServerSession())) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return taskErrorResponse(401, "UNAUTHORIZED", "Authentication required");
   }
 
-  const params = request.nextUrl.searchParams;
-  const completed = params.get("completed");
-  const priority = params.get("priority");
+  const filters = taskFilterQuerySchema.safeParse(
+    Object.fromEntries(request.nextUrl.searchParams),
+  );
 
-  if (completed !== null && completed !== "true" && completed !== "false") {
-    return NextResponse.json({ message: "completed must be true or false" }, { status: 400 });
+  if (!filters.success) {
+    return taskErrorResponse(
+      400,
+      "INVALID_FILTERS",
+      "The task filters are invalid",
+      filters.error.issues,
+    );
   }
 
-  if (priority !== null && !Object.values(TaskPriority).includes(priority as TaskPriority)) {
-    return NextResponse.json({ message: "Invalid task priority" }, { status: 400 });
+  try {
+    return NextResponse.json(await taskService.list(filters.data));
+  } catch (error: unknown) {
+    console.error("Failed to list tasks", error);
+    return taskInternalErrorResponse();
   }
-
-  const where = {
-    ...(completed === "true" || completed === "false" ? { completed: completed === "true" } : {}),
-    ...(priority ? { priority: priority as TaskPriority } : {}),
-  };
-
-  const tasks = await getPrisma().task.findMany({ where, orderBy: { createdAt: "desc" } });
-  return NextResponse.json(tasks);
 }
 
 export async function POST(request: NextRequest) {
   if (!(await getServerSession())) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return taskErrorResponse(401, "UNAUTHORIZED", "Authentication required");
   }
 
   let body: unknown;
@@ -46,16 +47,26 @@ export async function POST(request: NextRequest) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 });
+    return taskErrorResponse(400, "INVALID_JSON", "Invalid JSON body");
   }
 
-  const parsed = taskInputSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ message: "Invalid task data", issues: parsed.error.issues }, { status: 400 });
+  const input = taskCreateSchema.safeParse(body);
+
+  if (!input.success) {
+    return taskErrorResponse(
+      400,
+      "INVALID_TASK",
+      "The task data is invalid",
+      input.error.issues,
+    );
   }
 
-  const task = await getPrisma().task.create({
-    data: { ...parsed.data, description: parsed.data.description || null },
-  });
-  return NextResponse.json(task, { status: 201 });
+  try {
+    return NextResponse.json(await taskService.create(input.data), {
+      status: 201,
+    });
+  } catch (error: unknown) {
+    console.error("Failed to create task", error);
+    return taskInternalErrorResponse();
+  }
 }
