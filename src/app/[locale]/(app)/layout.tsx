@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
+import { redirect } from "@/i18n/navigation";
+import { getServerSession } from "@/lib/auth/session";
 import { AppShell } from "@/components/layout/app-shell";
 import { AppStoreProvider } from "@/store/app/app.provider";
 import {
@@ -9,12 +11,20 @@ import {
 
 interface AppLayoutProps {
   children: ReactNode;
+  params: Promise<{ locale: string }>;
 }
 
-const AppLayout = async ({ children }: AppLayoutProps) => {
-  const [cookieStore] = await Promise.all([
+const AppLayout = async ({ children, params }: AppLayoutProps) => {
+  const [{ locale }, cookieStore] = await Promise.all([
+    params,
     cookies(),
   ]);
+  const session = await getServerSession();
+
+  if (!session) {
+    redirect({ href: "/login", locale });
+  }
+
   const sidebarCookie = cookieStore.get(SIDEBAR_COOKIE_NAME)?.value;
   const sidebarOpen =
     sidebarCookie === "true"

@@ -20,8 +20,10 @@ const INITIAL_STATE: ForgotPasswordState = {
 };
 
 const ForgotPasswordForm = () => {
-
-  const [state, action, isPending] = useActionState<ForgotPasswordState, FormData>(forgotPasswordAction, INITIAL_STATE);
+  const [state, action, isPending] = useActionState<
+    ForgotPasswordState,
+    FormData
+  >(forgotPasswordAction, INITIAL_STATE);
   const tAuth = useTranslations("auth");
   const tCommon = useTranslations("common");
   const hasShownSuccessToast = useRef(false);
@@ -55,7 +57,9 @@ const ForgotPasswordForm = () => {
           <span className="absolute top-0 left-3 max-w-[calc(100%-2rem)] -translate-y-1/2 overflow-hidden text-ellipsis whitespace-nowrap bg-background px-2 text-[11px] font-semibold leading-none text-primary uppercase">
             {tAuth("actions.email_sent")}
           </span>
-          <p className="m-0 text-xs">{tAuth("screens.forgot_password.message")}</p>
+          <p className="m-0 text-xs">
+            {tAuth("screens.forgot_password.message")}
+          </p>
         </div>
       ) : (
         <FormErrors
@@ -68,7 +72,6 @@ const ForgotPasswordForm = () => {
         <Button
           variant="outline"
           size="icon"
-          asChild
           aria-label={tAuth("actions.sign_in")}
         >
           <Link href="/login">
@@ -81,7 +84,6 @@ const ForgotPasswordForm = () => {
       </div>
     </form>
   );
-
 };
 
 export { ForgotPasswordForm };

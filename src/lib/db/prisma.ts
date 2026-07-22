@@ -24,3 +24,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 export { prisma };
+
+const getPrisma = () => prisma;
+
+export { getPrisma };

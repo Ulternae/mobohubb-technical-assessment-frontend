@@ -1,9 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { TaskManager } from "@/features/tasks/components/task-manager";
 
-const RootPage = async () => {
-  const t = await getTranslations("tasks");
-
-  return <div>RootPage</div>;
-};
+const RootPage = () => <TaskManager />;
 
 export default RootPage;
