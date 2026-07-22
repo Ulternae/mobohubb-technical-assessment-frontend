@@ -5,7 +5,6 @@ import {
   CoreArrowRightFromBracket,
   CoreArrowRightToBracket,
   CoreArrowsRotate,
-  CorePenToSquare,
 } from "@zcorvus/core-react";
 import { useLocale } from "@/hooks/use-locale";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -101,15 +100,6 @@ const AppUserMenu = () => {
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(450px,calc(100vw-1rem))] overflow-hidden rounded-xl border-[color-mix(in_srgb,var(--border)_72%,transparent)] bg-card p-0 text-foreground shadow-lg">
-        <div className="relative">
-          <Button variant="secondary" size="sm" asChild className="absolute top-3 right-3 h-[34px] px-3 sm:top-4 sm:right-4 sm:h-auto sm:px-3">
-            <Link href="/settings">
-              <CorePenToSquare aria-hidden="true" />
-              <span>{tAccount("profile")}</span>
-            </Link>
-          </Button>
-        </div>
-
         <div className="grid grid-cols-1 items-center justify-items-center gap-2 p-4 text-center sm:grid-cols-[90px_minmax(0,1fr)] sm:justify-items-stretch sm:gap-5 sm:px-4 sm:py-7 sm:text-left">
           <Avatar className="size-[86px] sm:size-[90px] [&_[data-slot=avatar-fallback]]:bg-primary [&_[data-slot=avatar-fallback]]:text-[40px] [&_[data-slot=avatar-fallback]]:font-bold [&_[data-slot=avatar-fallback]]:text-primary-foreground sm:[&_[data-slot=avatar-fallback]]:text-[54px]">
             <AvatarImage src={user.image ?? undefined} alt="" />

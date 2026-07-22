@@ -1,21 +1,14 @@
 "use client";
 
 import {
-  CoreBuilding,
-  CoreCamera,
   CoreClock,
-  CoreGear,
   CoreHouse,
-  CoreMap,
-  CoreShieldCheck,
-  CoreSignalFair,
 } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -24,10 +17,11 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
-import type { NavigationGroup, NavigationItem } from "./app-sidebar.types";
+import type { NavigationGroup } from "./app-sidebar.types";
 import { SidebarNavigationItem } from "./sidebar-navigation-item";
 import { Logo } from "@/components/common/logo";
 import { useAppStore } from "@/store/app/app.provider";
+import { authClient } from "@/lib/auth/client";
 
 const AppSidebar = () => {
   const pathname = usePathname();
@@ -39,7 +33,8 @@ const AppSidebar = () => {
   const activeOrganization = useAppStore((state) => state.activeOrganization);
   const { setOpenMobile } = useSidebar();
 
-  const isAuthenticated = true;
+  const { data: session } = authClient.useSession();
+  const isAuthenticated = Boolean(session);
 
   const closeMobileSidebar = () => {
     setOpenMobile(false);
@@ -53,74 +48,15 @@ const AppSidebar = () => {
           href: "/",
           icon: CoreHouse,
         },
-      ],
-    },
-    {
-      label: tSidebar("content"),
-      items: [
         {
-          label: tRoutes("map"),
-          href: "/map",
-          icon: CoreMap,
+          label: tRoutes("tasks"),
+          href: "/tasks",
+          icon: CoreClock,
           requiresAuth: true,
-        },
-        {
-          label: tRoutes("organizations"),
-          href: "/organizations",
-          icon: CoreBuilding,
-          requiresAuth: true,
-        },
-        {
-          label: tRoutes("photo"),
-          href: "/capture",
-          icon: CoreCamera,
-          requiresAuth: true,
-          children: [
-            {
-              label: tRoutes("capture"),
-              href: "/capture",
-              icon: CoreCamera,
-              exact: true,
-              requiresAuth: true,
-            },
-            {
-              label: tRoutes("history"),
-              href: "/capture/history",
-              icon: CoreClock,
-              requiresAuth: true,
-            },
-          ],
-        },
-        {
-          label: tRoutes("settings"),
-          href: "/settings",
-          icon: CoreGear,
-          requiresAuth: true,
-          children: [
-            {
-              label: tRoutes("general"),
-              href: "/settings/general",
-              icon: CoreSignalFair,
-              requiresAuth: true,
-            },
-            {
-              label: tRoutes("security"),
-              href: "/settings/security",
-              icon: CoreShieldCheck,
-              requiresAuth: true,
-            },
-          ],
         },
       ],
     },
   ];
-
-  const footerItem: NavigationItem = {
-    label: tRoutes("capture"),
-    href: "/capture",
-    icon: CoreCamera,
-    requiresAuth: true,
-  };
 
   return (
     <Sidebar>
@@ -167,17 +103,6 @@ const AppSidebar = () => {
           </SidebarGroup>
         ))}
       </SidebarContent>
-
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarNavigationItem
-            item={footerItem}
-            pathname={pathname}
-            isAuthenticated={isAuthenticated}
-            onNavigate={closeMobileSidebar}
-          />
-        </SidebarMenu>
-      </SidebarFooter>
 
       <SidebarRail />
     </Sidebar>
