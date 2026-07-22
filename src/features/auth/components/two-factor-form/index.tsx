@@ -11,7 +11,7 @@ import { FormErrors } from "@/components/common/form-errors";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "@/i18n/navigation";
 import { FORM_STATUS } from "@/lib/forms/form-status";
-import { cn } from "@/lib/utils/cn";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { verifyTwoFactorAction } from "../../actions/verify-two-factor/verify-two-factor.action";
 import { AuthPendingState } from "../auth-pending-state";
@@ -26,7 +26,6 @@ const INITIAL_STATE: TwoFactorState = {
 };
 
 const TwoFactorForm = () => {
-
   const [method, setMethod] = useState<MethodAuth>(METHOD_AUTH.TOTP);
   const [totpCode, setTotpCode] = useState("");
   const [backupCode, setBackupCode] = useState("");
@@ -84,7 +83,9 @@ const TwoFactorForm = () => {
             pattern={isBackupMethod ? undefined : REGEXP_ONLY_DIGITS}
             onChange={handleCodeChange}
             onComplete={() => formRef.current?.requestSubmit()}
-            inputSlotClassName={cn(isBackupMethod && "w-[clamp(1.75rem,7vw,2rem)]")}
+            inputSlotClassName={cn(
+              isBackupMethod && "w-[clamp(1.75rem,7vw,2rem)]",
+            )}
             disabled={isPending}
           />
 
@@ -110,7 +111,6 @@ const TwoFactorForm = () => {
       <input type="hidden" name="backupCode" value={backupCode} />
     </form>
   );
-
 };
 
 export { TwoFactorForm };
