@@ -75,11 +75,14 @@ const AppUserMenu = () => {
 
   if (!user) {
     return (
-      <Button variant="ghost" size="sm">
-        <Link href="/login">
-          <CoreArrowRightToBracket aria-hidden="true" />
-          <span>{tAccount("sign_in")}</span>
-        </Link>
+      <Button
+        variant="ghost"
+        size="sm"
+        nativeButton={false}
+        render={<Link href="/login" />}
+      >
+        <CoreArrowRightToBracket aria-hidden="true" />
+        <span>{tAccount("sign_in")}</span>
       </Button>
     );
   }
@@ -89,20 +92,22 @@ const AppUserMenu = () => {
 
   return (
     <Popover>
-      <PopoverTrigger>
-        <Button
-          className="inline-flex h-10 min-w-0 cursor-pointer items-center gap-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          variant="ghost"
-          aria-label={tAccount("open_menu")}
-        >
-          <Avatar size="sm" className="size-[26px]">
-            <AvatarImage src={user.image ?? undefined} alt="" />
-            <AvatarFallback>{initial}</AvatarFallback>
-          </Avatar>
-          <span className="hidden max-w-32 overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-semibold md:inline">
-            {user.name}
-          </span>
-        </Button>
+      <PopoverTrigger
+        render={
+          <Button
+            className="inline-flex h-10 min-w-0 cursor-pointer items-center gap-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-foreground transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            variant="ghost"
+            aria-label={tAccount("open_menu")}
+          />
+        }
+      >
+        <Avatar size="sm" className="size-[26px]">
+          <AvatarImage src={user.image ?? undefined} alt="" />
+          <AvatarFallback>{initial}</AvatarFallback>
+        </Avatar>
+        <span className="hidden max-w-32 overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-semibold md:inline">
+          {user.name}
+        </span>
       </PopoverTrigger>
       <PopoverContent
         align="end"

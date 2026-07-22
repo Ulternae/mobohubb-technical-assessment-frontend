@@ -35,17 +35,22 @@ const AppPreferences = ({ className }: AppPreferencesProps) => {
           className="transition-transform motion-reduce:transition-none dark:hidden"
         />
       </Button>
-      <Button variant="secondary" size="icon">
-        <Link
-          href={pathname}
-          locale={nextLocale}
-          aria-label={t("change_language")}
-        >
-          <CoreLanguage
-            aria-hidden="true"
-            className="transition-transform motion-reduce:transition-none"
+      <Button
+        variant="secondary"
+        size="icon"
+        nativeButton={false}
+        render={
+          <Link
+            href={pathname}
+            locale={nextLocale}
+            aria-label={t("change_language")}
           />
-        </Link>
+        }
+      >
+        <CoreLanguage
+          aria-hidden="true"
+          className="transition-transform motion-reduce:transition-none"
+        />
       </Button>
     </div>
   );
