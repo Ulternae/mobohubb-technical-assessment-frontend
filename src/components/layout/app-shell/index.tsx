@@ -1,7 +1,6 @@
 "use client";
 
-import { useCallback, type ReactNode } from "react";
-import { AppPreferences } from "@/components/common/app-preferences";
+import { useCallback, type CSSProperties, type ReactNode } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -17,12 +16,15 @@ function AppShell({ children }: AppShellProps) {
   const handleSidebarOpenChange = useCallback((open: boolean) => setSidebarOpen({ open }), [setSidebarOpen]);
 
   return (
-    <SidebarProvider open={sidebarOpen} onOpenChange={handleSidebarOpenChange}>
+    <SidebarProvider
+      open={sidebarOpen}
+      onOpenChange={handleSidebarOpenChange}
+      style={{ "--sidebar-width": "15.5rem" } as CSSProperties}
+    >
       <AppSidebar />
       <SidebarInset className="relative">
         <AppHeader />
-        <div className="flex min-h-[calc(100dvh-6.5rem)] flex-1 justify-center overflow-y-auto px-3 pb-3 md:pl-4">{children}</div>
-        <AppPreferences className="absolute right-3 bottom-3 z-50 rounded-tl-lg rounded-br-lg bg-[color-mix(in_srgb,var(--background)_80%,transparent)] p-2 backdrop-blur-2xl" />
+        <div className="flex min-h-[calc(100dvh-6.5rem)] flex-1 justify-center overflow-y-auto px-3 pb-3 md:pl-2">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -45,7 +45,7 @@ const AppHeader = () => {
   ];
 
   return (
-    <header className="sticky top-3 z-50 m-3 flex h-16 items-center gap-3 border-none bg-transparent px-4 before:absolute before:top-[-0.9375rem] before:left-[-0.9375rem] before:z-[-1] before:h-16 before:w-[calc(100%_+_1.6875rem)] before:bg-[color-mix(in_srgb,var(--background)_95%,transparent)] before:backdrop-blur-2xl before:content-[''] after:absolute after:inset-0 after:z-0 after:rounded-xl after:border after:border-border after:bg-background after:shadow-xs after:content-[''] md:ml-4 [&>*]:relative [&>*]:z-[1]">
+    <header className="sticky top-3 z-50 m-3 flex h-16 items-center gap-3 border-none bg-transparent px-4 before:absolute before:top-[-0.9375rem] before:left-[-0.9375rem] before:z-[-1] before:h-16 before:w-[calc(100%_+_1.6875rem)] before:bg-[color-mix(in_srgb,var(--background)_95%,transparent)] before:backdrop-blur-2xl before:content-[''] after:absolute after:inset-0 after:z-0 after:rounded-xl after:border after:border-border after:bg-background after:shadow-xs after:content-[''] md:ml-2 [&>*]:relative [&>*]:z-[1]">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <SidebarTrigger />
         <Separator orientation="vertical" className="h-5" />

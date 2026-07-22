@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  CoreClock,
-  CoreHouse,
-} from "@zcorvus/core-react";
+import { CoreClock, CoreHouse } from "@zcorvus/core-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -13,6 +10,7 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarFooter,
   SidebarMenu,
   SidebarRail,
   useSidebar,
@@ -22,6 +20,7 @@ import { SidebarNavigationItem } from "./sidebar-navigation-item";
 import { Logo } from "@/components/common/logo";
 import { useAppStore } from "@/store/app/app.provider";
 import { authClient } from "@/lib/auth/client";
+import { AppPreferences } from "@/components/common/app-preferences";
 
 const AppSidebar = () => {
   const pathname = usePathname();
@@ -48,6 +47,11 @@ const AppSidebar = () => {
           href: "/",
           icon: CoreHouse,
         },
+      ],
+    },
+    {
+      label: tSidebar("content"),
+      items: [
         {
           label: tRoutes("tasks"),
           href: "/tasks",
@@ -59,8 +63,8 @@ const AppSidebar = () => {
   ];
 
   return (
-    <Sidebar>
-      <SidebarHeader>
+    <Sidebar variant="floating">
+      <SidebarHeader className="h-[4.25rem] justify-center border-b border-sidebar-border p-3">
         <Link
           href="/"
           className="flex h-8 min-w-0 items-center gap-2 overflow-hidden rounded-md px-1 outline-none transition-[gap] focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2 [[data-state=collapsed]_&]:justify-center [[data-state=collapsed]_&]:gap-0 [[data-state=collapsed]_&]:px-0"
@@ -103,6 +107,10 @@ const AppSidebar = () => {
           </SidebarGroup>
         ))}
       </SidebarContent>
+
+      <SidebarFooter className="border-t border-sidebar-border">
+        <AppPreferences className="justify-end" />
+      </SidebarFooter>
 
       <SidebarRail />
     </Sidebar>

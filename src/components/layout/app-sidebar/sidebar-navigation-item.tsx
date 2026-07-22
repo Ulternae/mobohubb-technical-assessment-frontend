@@ -230,10 +230,12 @@ const SidebarNavigationItem = ({
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton isActive={active} tooltip={item.label}>
-        <Link href={item.href} onClick={onNavigate}>
-          {content}
-        </Link>
+      <SidebarMenuButton
+        isActive={active}
+        tooltip={item.label}
+        render={<Link href={item.href} onClick={onNavigate} />}
+      >
+        {content}
       </SidebarMenuButton>
     </SidebarMenuItem>
   );
