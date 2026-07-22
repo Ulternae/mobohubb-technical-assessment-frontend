@@ -3,6 +3,7 @@
 import { ListTodo, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { TaskManagerSheet } from "../task-manager-sheet";
 
 const TaskManagerHeader = () => {
   const tCommon = useTranslations("common");
@@ -27,10 +28,12 @@ const TaskManagerHeader = () => {
         </div>
       </section>
 
-      <Button className="self-start md:self-auto">
-        <Plus aria-hidden="true" />
-        {tCommon("actions.newTask")}
-      </Button>
+      <TaskManagerSheet>
+        <Button className="self-start md:self-auto">
+          <Plus aria-hidden="true" />
+          {tCommon("actions.newTask")}
+        </Button>
+      </TaskManagerSheet>
     </header>
   );
 };

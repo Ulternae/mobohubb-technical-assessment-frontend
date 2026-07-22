@@ -17,7 +17,12 @@
   "taskCount": "{count, plural, =0 {0 tareas} one {# tarea} other {# tareas}}",
   "created": "Creada el {date}",
   "createError": "No se pudo crear la tarea.",
+  "createSuccess": "Tarea creada correctamente.",
   "updateError": "No se pudo actualizar la tarea.",
+  "updateSuccess": "Tarea actualizada correctamente.",
+  "completeSuccess": "Tarea marcada como completada.",
+  "pendingSuccess": "Tarea marcada como pendiente.",
   "deleteError": "No se pudo eliminar la tarea.",
+  "deleteSuccess": "Tarea eliminada correctamente.",
   "loadError": "No se pudieron cargar las tareas."
 }

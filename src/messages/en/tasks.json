@@ -17,7 +17,12 @@
   "taskCount": "{count, plural, =0 {0 tasks} one {# task} other {# tasks}}",
   "created": "Created on {date}",
   "createError": "The task could not be created.",
+  "createSuccess": "Task created successfully.",
   "updateError": "The task could not be updated.",
+  "updateSuccess": "Task updated successfully.",
+  "completeSuccess": "Task marked as completed.",
+  "pendingSuccess": "Task marked as pending.",
   "deleteError": "The task could not be deleted.",
+  "deleteSuccess": "Task deleted successfully.",
   "loadError": "Tasks could not be loaded."
 }
