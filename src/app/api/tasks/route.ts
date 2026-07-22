@@ -30,7 +30,19 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    return NextResponse.json(await taskService.list(filters.data));
+    const { completed, priority, page, pageSize } = filters.data;
+    const taskFilters = { completed, priority };
+
+    if (page !== undefined || pageSize !== undefined) {
+      return NextResponse.json(
+        await taskService.listPage(taskFilters, {
+          page: page ?? 1,
+          pageSize: pageSize ?? 10,
+        }),
+      );
+    }
+
+    return NextResponse.json(await taskService.list(taskFilters));
   } catch (error: unknown) {
     console.error("Failed to list tasks", error);
     return taskInternalErrorResponse();

@@ -16,10 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  CoreAngleLeft,
-  CoreAngleRight,
-} from "@zcorvus/core-react";
+import { CoreAngleLeft, CoreAngleRight } from "@zcorvus/core-react";
 import { cn } from "@/lib/utils";
 
 type ServerDataTablePagination = {
@@ -71,10 +68,8 @@ const ServerDataTable = <TData, TValue>({
     }
 
     return cn(
-      "sticky right-0 w-px bg-[var(--sticky-column-background,var(--background))] whitespace-nowrap before:absolute before:top-0 before:bottom-0 before:-left-px before:w-px before:bg-border before:content-['']",
-      isHeader
-        ? "z-20 [--sticky-column-background:var(--background)]"
-        : "z-10",
+      "sticky right-0 w-px bg-[var(--sticky-column-background,var(--card))] whitespace-nowrap before:absolute before:top-0 before:bottom-0 before:-left-px before:w-px before:bg-border before:content-['']",
+      isHeader ? "z-20 [--sticky-column-background:var(--card)]" : "z-10",
     );
   };
 
@@ -83,10 +78,13 @@ const ServerDataTable = <TData, TValue>({
 
   return (
     <div
-      className="w-full min-w-0 max-w-full overflow-hidden transition-colors data-[loading=true]:opacity-65"
+      className="w-full min-w-0 max-w-full overflow-hidden bg-transparent transition-colors data-[loading=true]:opacity-65"
       data-loading={isLoading || undefined}
     >
-      <Table style={{ minWidth: table.getTotalSize() }}>
+      <Table
+        className="bg-transparent"
+        style={{ minWidth: table.getTotalSize() }}
+      >
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
@@ -106,9 +104,9 @@ const ServerDataTable = <TData, TValue>({
                   {header.isPlaceholder
                     ? null
                     : flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
-                    )}
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
                 </TableHead>
               ))}
             </TableRow>
@@ -120,7 +118,7 @@ const ServerDataTable = <TData, TValue>({
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
-                className="[--sticky-column-background:var(--background)] hover:[--sticky-column-background:color-mix(in_srgb,var(--muted)_50%,transparent)] data-[state=selected]:[--sticky-column-background:var(--muted)]"
+                className="[--sticky-column-background:var(--card)] hover:[--sticky-column-background:color-mix(in_srgb,var(--muted)_50%,var(--card))] data-[state=selected]:[--sticky-column-background:var(--muted)]"
                 data-state={row.getIsSelected() ? "selected" : undefined}
               >
                 {row.getVisibleCells().map((cell) => (
@@ -154,7 +152,7 @@ const ServerDataTable = <TData, TValue>({
         </TableBody>
       </Table>
 
-      <footer className="flex items-center justify-end gap-3 pt-4">
+      <footer className="flex flex-wrap items-center justify-between gap-2 bg-transparent px-2 py-3 sm:justify-end sm:gap-3">
         <span className="text-xs text-muted-foreground">
           {tTable("page", {
             page: pagination.page,

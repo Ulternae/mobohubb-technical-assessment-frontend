@@ -3,6 +3,8 @@ import type {
   TaskApiErrorResponse,
   TaskCreateInput,
   TaskFilters,
+  TaskPage,
+  TaskPagination,
   TaskUpdateInput,
 } from "../types/task.types";
 import { TaskApiError } from "./task-api.error";
@@ -51,12 +53,32 @@ const buildTaskQuery = (filters: TaskFilters) => {
   return query ? `?${query}` : "";
 };
 
+const buildTaskPageQuery = (
+  filters: TaskFilters,
+  pagination: TaskPagination,
+) => {
+  const params = new URLSearchParams(buildTaskQuery(filters).slice(1));
+  params.set("page", String(pagination.page));
+  params.set("pageSize", String(pagination.pageSize));
+  return `?${params.toString()}`;
+};
+
 const taskApi = {
   list: (filters: TaskFilters = {}, signal?: AbortSignal) =>
     request<Task[]>(`/api/tasks${buildTaskQuery(filters)}`, {
       cache: "no-store",
       signal,
     }),
+
+  listPage: (
+    filters: TaskFilters,
+    pagination: TaskPagination,
+    signal?: AbortSignal,
+  ) =>
+    request<TaskPage>(
+      `/api/tasks${buildTaskPageQuery(filters, pagination)}`,
+      { cache: "no-store", signal },
+    ),
 
   get: (id: number, signal?: AbortSignal) =>
     request<Task>(`/api/tasks/${id}`, { cache: "no-store", signal }),

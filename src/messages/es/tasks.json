@@ -24,5 +24,16 @@
   "pendingSuccess": "Tarea marcada como pendiente.",
   "deleteError": "No se pudo eliminar la tarea.",
   "deleteSuccess": "Tarea eliminada correctamente.",
-  "loadError": "No se pudieron cargar las tareas."
+  "loadError": "No se pudieron cargar las tareas.",
+  "status": "Estado",
+  "createdAt": "Fecha de creación",
+  "actions": "Acciones de la tarea",
+  "viewDetails": "Ver detalle",
+  "detailTitle": "Detalle de la tarea",
+  "detailDescription": "Consulta la información completa de la tarea.",
+  "noDescription": "Esta tarea no tiene descripción.",
+  "deleteDialogTitle": "Eliminar tarea",
+  "deleteDialogDescription": "¿Seguro que deseas eliminar «{title}»? Esta acción no se puede deshacer.",
+  "deleteAction": "Eliminar",
+  "deleting": "Eliminando…"
 }

@@ -6,6 +6,8 @@ import type {
   Task,
   TaskCreateInput,
   TaskFilters,
+  TaskPage,
+  TaskPagination,
   TaskUpdateInput,
 } from "../types/task.types";
 
@@ -29,6 +31,39 @@ const taskService = {
     });
 
     return tasks.map(toTaskDto);
+  },
+
+  async listPage(
+    filters: TaskFilters,
+    pagination: TaskPagination,
+  ): Promise<TaskPage> {
+    const where = {
+      ...(filters.completed === undefined
+        ? {}
+        : { completed: filters.completed }),
+      ...(filters.priority === undefined
+        ? {}
+        : { priority: filters.priority }),
+    };
+    const skip = (pagination.page - 1) * pagination.pageSize;
+    const [tasks, totalItems] = await prisma.$transaction([
+      prisma.task.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip,
+        take: pagination.pageSize,
+      }),
+      prisma.task.count({ where }),
+    ]);
+
+    return {
+      data: tasks.map(toTaskDto),
+      pagination: {
+        ...pagination,
+        totalItems,
+        totalPages: Math.max(Math.ceil(totalItems / pagination.pageSize), 1),
+      },
+    };
   },
 
   async get(id: number): Promise<Task | null> {

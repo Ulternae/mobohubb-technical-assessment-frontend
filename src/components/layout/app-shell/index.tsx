@@ -22,9 +22,9 @@ function AppShell({ children }: AppShellProps) {
       style={{ "--sidebar-width": "15.5rem" } as CSSProperties}
     >
       <AppSidebar />
-      <SidebarInset className="relative">
+      <SidebarInset className="relative min-w-0">
         <AppHeader />
-        <div className="flex min-h-[calc(100dvh-6.5rem)] flex-1 justify-center overflow-y-auto px-3 pb-3 md:pl-2">{children}</div>
+        <div className="flex min-h-[calc(100dvh-6.5rem)] min-w-0 flex-1 justify-center overflow-x-hidden overflow-y-auto px-3 pb-3 md:pl-2">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -29,10 +29,13 @@ import { updateTaskAction } from "../../actions/update-task/update-task.action";
 import type { Task, TaskPriority } from "../../types/task.types";
 
 interface TaskManagerSheetProps {
-  children: ReactElement;
+  children?: ReactElement;
   onCreated?: (task: Task) => void;
   onDeleted?: (taskId: number) => void;
+  onOpenChange?: (open: boolean) => void;
   onUpdated?: (task: Task) => void;
+  open?: boolean;
+  showDelete?: boolean;
   task?: Task;
 }
 
@@ -52,12 +55,15 @@ const TaskManagerSheet = ({
   children,
   onCreated,
   onDeleted,
+  onOpenChange,
   onUpdated,
+  open: controlledOpen,
+  showDelete = true,
   task,
 }: TaskManagerSheetProps) => {
   const tCommon = useTranslations("common");
   const tTasks = useTranslations("tasks");
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
   const [form, setForm] = useState(() => getInitialValues(task));
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -75,6 +81,14 @@ const TaskManagerSheet = ({
     setForm(getInitialValues(task));
     setFormError(null);
     setConfirmDelete(false);
+  };
+
+  const open = controlledOpen ?? internalOpen;
+
+  const setOpen = (nextOpen: boolean) => {
+    if (!nextOpen) resetState();
+    if (controlledOpen === undefined) setInternalOpen(nextOpen);
+    onOpenChange?.(nextOpen);
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -146,7 +160,7 @@ const TaskManagerSheet = ({
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
-      <SheetTrigger render={children} />
+      {children && <SheetTrigger render={children} />}
 
       <SheetContent side="right" className="w-full sm:max-w-md">
         <SheetHeader>
@@ -240,7 +254,7 @@ const TaskManagerSheet = ({
               </p>
             )}
 
-            {task && (
+            {task && showDelete && (
               <div className="mt-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3">
                 {confirmDelete ? (
                   <div className="flex flex-col gap-3">

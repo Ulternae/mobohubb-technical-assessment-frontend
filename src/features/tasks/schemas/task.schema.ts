@@ -50,15 +50,25 @@ export const taskFilterQuerySchema = z
   .object({
     completed: z.enum(["true", "false"]).optional(),
     priority: taskPrioritySchema.optional(),
+    page: z.coerce.number().int().positive().optional(),
+    pageSize: z.coerce.number().int().min(1).max(100).optional(),
   })
-  .transform(({ completed, priority }) => ({
+  .transform(({ completed, priority, page, pageSize }) => ({
     completed: completed === undefined ? undefined : completed === "true",
     priority,
+    page,
+    pageSize,
   }));
+
+export const taskPaginationSchema = z.object({
+  page: z.number().int().positive(),
+  pageSize: z.number().int().min(1).max(100),
+});
 
 export type TaskCreateInput = z.infer<typeof taskCreateSchema>;
 export type TaskUpdateInput = z.infer<typeof taskUpdateSchema>;
 export type TaskFilters = z.infer<typeof taskFiltersSchema>;
+export type TaskPagination = z.infer<typeof taskPaginationSchema>;
 export type TaskPriority = z.infer<typeof taskPrioritySchema>;
 
 export {
