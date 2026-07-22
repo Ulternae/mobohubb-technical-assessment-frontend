@@ -1,13 +1,20 @@
-import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { hasLocale } from "next-intl";
 import { routing } from "./routing";
 
 export default getRequestConfig(async ({ requestLocale }) => {
-  const requestedLocale = await requestLocale;
-  const locale = hasLocale(routing.locales, requestedLocale) ? requestedLocale : routing.defaultLocale;
-  const [common, tasks] = await Promise.all([
-    import(`../messages/${locale}/common.json`),
-    import(`../messages/${locale}/tasks.json`),
-  ]);
-  return { locale, messages: { common: common.default, tasks: tasks.default } };
+  const requested = await requestLocale;
+  const locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
+
+  return {
+    locale,
+    messages: {
+      common: (await import(`../messages/${locale}/common.json`)).default,
+      layout: (await import(`../messages/${locale}/layout.json`)).default,
+      auth: (await import(`../messages/${locale}/auth.json`)).default,
+      error: (await import(`../messages/${locale}/error.json`)).default,
+    },
+  };
 });

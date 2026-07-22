@@ -2,6 +2,8 @@ import { createAuthClient } from "better-auth/react";
 
 const authClient = createAuthClient();
 
-const { signIn, signOut, useSession } = authClient;
+type Session = typeof authClient.$Infer.Session;
+type User = Session["user"];
 
-export { authClient, signIn, signOut, useSession };
+export { authClient };
+export type { Session, User };
