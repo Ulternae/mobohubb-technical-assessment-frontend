@@ -1,5 +1,5 @@
-import { TaskManager } from "@/features/tasks/components/task-manager";
+import { redirect } from "next/navigation";
 
-const RootPage = () => <TaskManager />;
+const RootPage = () => redirect("/tasks");
 
 export default RootPage;
