@@ -30,8 +30,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const { completed, priority, page, pageSize } = filters.data;
-    const taskFilters = { completed, priority };
+    const { completed, priority, search, page, pageSize } = filters.data;
+    const taskFilters = { completed, priority, search };
 
     if (page !== undefined || pageSize !== undefined) {
       return NextResponse.json(

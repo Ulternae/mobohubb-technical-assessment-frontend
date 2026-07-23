@@ -26,6 +26,14 @@ const taskService = {
         ...(filters.priority === undefined
           ? {}
           : { priority: filters.priority }),
+        ...(filters.search === undefined
+          ? {}
+          : {
+              OR: [
+                { title: { contains: filters.search } },
+                { description: { contains: filters.search } },
+              ],
+            }),
       },
       orderBy: { createdAt: "desc" },
     });
@@ -44,6 +52,14 @@ const taskService = {
       ...(filters.priority === undefined
         ? {}
         : { priority: filters.priority }),
+      ...(filters.search === undefined
+        ? {}
+        : {
+            OR: [
+              { title: { contains: filters.search } },
+              { description: { contains: filters.search } },
+            ],
+          }),
     };
     const skip = (pagination.page - 1) * pagination.pageSize;
     const [tasks, totalItems] = await prisma.$transaction([

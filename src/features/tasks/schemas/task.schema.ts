@@ -13,6 +13,13 @@ const optionalDescriptionSchema = z
 
 export const taskPrioritySchema = z.enum(["low", "medium", "high"]);
 
+const taskSearchSchema = z
+  .string()
+  .trim()
+  .max(TASK_TITLE_MAX_LENGTH, "too_long")
+  .optional()
+  .transform((value) => value || undefined);
+
 export const taskIdSchema = z.coerce.number().int().positive("invalid_id");
 
 export const taskCreateSchema = z.object({
@@ -44,18 +51,21 @@ export const taskUpdateSchema = z
 export const taskFiltersSchema = z.object({
   completed: z.boolean().optional(),
   priority: taskPrioritySchema.optional(),
+  search: taskSearchSchema,
 });
 
 export const taskFilterQuerySchema = z
   .object({
     completed: z.enum(["true", "false"]).optional(),
     priority: taskPrioritySchema.optional(),
+    search: taskSearchSchema,
     page: z.coerce.number().int().positive().optional(),
     pageSize: z.coerce.number().int().min(1).max(100).optional(),
   })
-  .transform(({ completed, priority, page, pageSize }) => ({
+  .transform(({ completed, priority, search, page, pageSize }) => ({
     completed: completed === undefined ? undefined : completed === "true",
     priority,
+    search,
     page,
     pageSize,
   }));

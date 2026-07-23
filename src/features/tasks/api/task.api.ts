@@ -49,6 +49,10 @@ const buildTaskQuery = (filters: TaskFilters) => {
     params.set("priority", filters.priority);
   }
 
+  if (filters.search !== undefined) {
+    params.set("search", filters.search);
+  }
+
   const query = params.toString();
   return query ? `?${query}` : "";
 };
