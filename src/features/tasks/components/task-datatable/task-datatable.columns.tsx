@@ -46,9 +46,29 @@ const getTaskDatatableColumns = ({
     minSize: 220,
     header: titleLabel,
     cell: ({ row }) => (
-      <span className="block max-w-56 truncate font-medium">
-        {row.original.title}
-      </span>
+      <Popover>
+        <PopoverTrigger
+          render={
+            <button
+              type="button"
+              className="block max-w-56 truncate text-left font-medium outline-none transition-colors hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          }
+        >
+          {row.original.title}
+        </PopoverTrigger>
+        <PopoverContent
+          side="bottom"
+          align="start"
+          sideOffset={6}
+          className="w-80"
+        >
+          <PopoverTitle>{titleLabel}</PopoverTitle>
+          <p className="max-h-48 min-w-0 overflow-y-auto whitespace-pre-wrap [overflow-wrap:anywhere] text-sm font-medium text-muted-foreground leading-relaxed">
+            {row.original.title}
+          </p>
+        </PopoverContent>
+      </Popover>
     ),
   },
   {
