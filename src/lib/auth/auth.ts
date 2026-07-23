@@ -4,25 +4,11 @@ import { betterAuth } from "better-auth/minimal";
 import type { BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { customSession } from "better-auth/plugins";
-import { organization } from "better-auth/plugins/organization";
-import { twoFactor } from "better-auth/plugins/two-factor";
 import { nextCookies } from "better-auth/next-js";
 
 import { serverEnv } from "@/config/env.server";
 import { authEmailService } from "@/emails/services/auth-email.service";
 import { prisma } from "@/lib/db/prisma";
-
-const UNKNOWN_COUNTRY = "UNKNOWN";
-
-function getCountryFromHeaders(headers?: Headers | null) {
-  const rawCountry = headers?.get("x-vercel-ip-country");
-
-  if (!rawCountry) return UNKNOWN_COUNTRY;
-
-  const country = rawCountry.trim().toUpperCase();
-
-  return /^[A-Z]{2}$/.test(country) ? country : UNKNOWN_COUNTRY;
-}
 
 const options = {
   appName: "Shot",

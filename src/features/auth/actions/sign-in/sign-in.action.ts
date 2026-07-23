@@ -9,7 +9,7 @@ import { extractErrorCode } from "@/lib/errors/extract-error-code";
 import { authClient } from "@/lib/auth/client";
 import { signInSchema } from "../../schemas/sign-in.schema";
 import type { SignInInput } from "../../schemas/sign-in.schema";
-import type { SignInResult, SignInState } from "../../types/form.types";
+import type { SignInState } from "../../types/form.types";
 
 const signInAction = async (_: SignInState, formData: FormData): Promise<SignInState> => {
 
@@ -25,7 +25,7 @@ const signInAction = async (_: SignInState, formData: FormData): Promise<SignInS
   }
 
   try {
-    const { data: authData, error } = await authClient.signIn.email({
+    const { error } = await authClient.signIn.email({
       email: parsed.data.email,
       password: parsed.data.password,
     });
@@ -34,11 +34,7 @@ const signInAction = async (_: SignInState, formData: FormData): Promise<SignInS
       return createFormErrorState(values, extractErrorCode(error));
     }
 
-    const result: SignInResult = {
-      twoFactorRedirect: authData !== null && "twoFactorRedirect" in authData && authData.twoFactorRedirect === true,
-    };
-
-    return createSuccessFormState<SignInInput, SignInResult>(values, result);
+    return createSuccessFormState(values);
   } catch (error: unknown) {
     return createFormErrorState(values, extractErrorCode(error));
   }

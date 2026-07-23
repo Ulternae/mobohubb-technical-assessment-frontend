@@ -18,7 +18,6 @@ import {
 import type { NavigationGroup } from "./app-sidebar.types";
 import { SidebarNavigationItem } from "./sidebar-navigation-item";
 import { Logo } from "@/components/common/logo";
-import { useAppStore } from "@/store/app/app.provider";
 import { authClient } from "@/lib/auth/client";
 import { AppPreferences } from "@/components/common/app-preferences";
 
@@ -29,7 +28,6 @@ const AppSidebar = () => {
   const tSidebar = useTranslations("layout.sidebar");
   const tRoutes = useTranslations("common.routes");
 
-  const activeOrganization = useAppStore((state) => state.activeOrganization);
   const { setOpenMobile } = useSidebar();
 
   const { data: session } = authClient.useSession();
@@ -78,7 +76,7 @@ const AppSidebar = () => {
               {tCommon("brand")}
             </span>
             <p className="truncate text-xs/tight text-muted-foreground">
-              {activeOrganization?.name ?? tSidebar("active_workspace")}
+              {tSidebar("active_workspace")}
             </p>
           </div>
         </Link>

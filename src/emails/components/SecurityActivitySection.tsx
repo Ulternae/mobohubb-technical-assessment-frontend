@@ -1,7 +1,7 @@
 import { Section, Text } from "react-email";
 import { createTranslator } from "next-intl";
 
-import { cn } from "@/lib/utils/cn";
+import { cn } from "@/lib/utils";
 import { Activity } from "../types/templates.types";
 import { Locale } from "@/i18n/routing";
 

@@ -10,10 +10,11 @@ const useTaskFilters = () => {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const completedParam = searchParams.get("completed");
-  const priorityParam = searchParams.get("priority");
-  const searchParam = searchParams.get("search")?.trim() || undefined;
-  const pageParam = Number(searchParams.get("page"));
+  const currentPathname = pathname ?? "/";
+  const completedParam = searchParams?.get("completed");
+  const priorityParam = searchParams?.get("priority");
+  const searchParam = searchParams?.get("search")?.trim() || undefined;
+  const pageParam = Number(searchParams?.get("page"));
   const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
   const filters = useMemo<TaskFilters>(
     () => ({
@@ -33,7 +34,7 @@ const useTaskFilters = () => {
 
   const replaceQuery = useCallback(
     (nextFilters: TaskFilters, nextPage: number) => {
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(searchParams?.toString() ?? "");
 
       if (nextFilters.completed === undefined) params.delete("completed");
       else params.set("completed", String(nextFilters.completed));
@@ -49,11 +50,11 @@ const useTaskFilters = () => {
       else params.set("page", String(nextPage));
 
       const query = params.toString();
-      router.replace(query ? `${pathname}?${query}` : pathname, {
+      router.replace(query ? `${currentPathname}?${query}` : currentPathname, {
         scroll: false,
       });
     },
-    [pathname, router, searchParams],
+    [currentPathname, router, searchParams],
   );
 
   const setFilters = useCallback(

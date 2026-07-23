@@ -8,8 +8,8 @@ const optionalDescriptionSchema = z
   .trim()
   .max(TASK_DESCRIPTION_MAX_LENGTH, "too_long")
   .nullable()
-  .optional()
-  .transform((value) => (value === "" ? null : value));
+  .transform((value) => (value === "" ? null : value))
+  .optional();
 
 export const taskPrioritySchema = z.enum(["low", "medium", "high"]);
 
@@ -17,8 +17,8 @@ const taskSearchSchema = z
   .string()
   .trim()
   .max(TASK_TITLE_MAX_LENGTH, "too_long")
-  .optional()
-  .transform((value) => value || undefined);
+  .transform((value) => value || undefined)
+  .optional();
 
 export const taskIdSchema = z.coerce.number().int().positive("invalid_id");
 

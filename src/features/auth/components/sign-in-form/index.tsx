@@ -32,9 +32,6 @@ const SignInForm = () => {
   const router = useRouter();
 
   const isCompleted = state.status === FORM_STATUS.SUCCESS;
-  const twoFactorRedirect =
-    state.status === FORM_STATUS.SUCCESS &&
-    Boolean(state.data?.twoFactorRedirect);
 
   const fieldErrorCount = Object.keys(state.fieldErrors ?? {}).length;
   const showErrorLabel = fieldErrorCount > 1;
@@ -42,8 +39,8 @@ const SignInForm = () => {
   useEffect(() => {
     if (state.status !== FORM_STATUS.SUCCESS) return;
 
-    router.replace(twoFactorRedirect ? "/2fa" : "/");
-  }, [router, state.status, twoFactorRedirect]);
+    router.replace("/");
+  }, [router, state.status]);
 
   return (
     <form action={action} className="flex flex-col gap-2">
