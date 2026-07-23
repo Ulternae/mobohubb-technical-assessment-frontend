@@ -11,7 +11,7 @@ import { authEmailService } from "@/emails/services/auth-email.service";
 import { prisma } from "@/lib/db/prisma";
 
 const options = {
-  appName: "Shot",
+  appName: "Mobohubb",
   baseURL: serverEnv.BETTER_AUTH_URL,
   secret: serverEnv.BETTER_AUTH_SECRET,
 

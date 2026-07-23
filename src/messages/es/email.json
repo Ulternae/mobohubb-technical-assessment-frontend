@@ -13,10 +13,10 @@
     "two_factor_disabled": "Se desactivó la autenticación en dos pasos"
   },
   "verify_account": {
-    "preview": "Confirma tu correo para activar tu cuenta en Shot",
+    "preview": "Confirma tu correo para activar tu cuenta en Mobohubb",
     "heading": "Verifica tu cuenta",
     "body": {
-      "welcome": "Hola {name}, gracias por registrarte en Shot. Verifica tu correo electrónico para comenzar.",
+      "welcome": "Hola {name}, gracias por registrarte en Mobohubb. Verifica tu correo electrónico para comenzar.",
       "button": "Verificar correo",
       "ignore_title": "¿No te registraste?",
       "ignore_text": "No te preocupes, puedes ignorar este correo de forma segura.",
@@ -24,7 +24,7 @@
     }
   },
   "reset_password": {
-    "preview": "Solicitud para restablecer tu contraseña en Shot",
+    "preview": "Solicitud para restablecer tu contraseña en Mobohubb",
     "heading": "Restablece tu contraseña",
     "body": {
       "request": "Hola {name}, recibimos una solicitud para restablecer la contraseña de tu cuenta. Usa el siguiente enlace para crear una nueva contraseña:",
@@ -34,7 +34,7 @@
     }
   },
   "password_changed": {
-    "preview": "Detectamos un cambio de contraseña en tu cuenta de Shot",
+    "preview": "Detectamos un cambio de contraseña en tu cuenta de Mobohubb",
     "heading": "Contraseña actualizada",
     "body": {
       "greeting": "Hola {name},",
